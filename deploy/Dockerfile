@@ -9,7 +9,7 @@ RUN cd web && npm ci --ignore-scripts
 COPY web/ web/
 RUN mkdir -p internal/webui/dist && cd web && npm run build
 
-FROM golang:1.27.3-alpine@sha256:b8c9b82affbbb82a020bbcf998dad2ba9516944ac7e883524642a481a9505e9c AS build
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
